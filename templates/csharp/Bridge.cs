@@ -7,10 +7,16 @@ namespace SieblyBridge;
 
 __MODELS__
 
-public sealed class BridgeException(int status, BridgeErrorDetail detail) : Exception(detail.Message)
+public sealed class BridgeException : Exception
 {
-    public int Status { get; } = status;
-    public BridgeErrorDetail Detail { get; } = detail;
+    public int Status { get; }
+    public BridgeErrorDetail Detail { get; }
+
+    public BridgeException(int status, BridgeErrorDetail detail) : base(detail.Message)
+    {
+        Status = status;
+        Detail = detail;
+    }
 }
 
 public sealed class Client : IDisposable

@@ -27,7 +27,7 @@
     "typecheck": "tsc --noEmit",
     "build": "tsc",
     "prepare": "npm run build",
-    "test": "npm run build && node --import ./test/offline.mjs --test test/*.test.mjs",
+    "test": "npm run build && node scripts/test-offline.mjs",
     "test:live": "node scripts/live.mjs",
     "verify:package": "node scripts/verify-package.mjs"
   },
