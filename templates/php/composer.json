@@ -1,0 +1,6 @@
+{
+  "name": "example/siebly-bridge-client",
+  "description": "Typed local bridge client",
+  "require": { "php": ">=8.2", "ext-curl": "*", "ext-json": "*" },
+  "autoload": { "files": ["Bridge.php"] }
+}

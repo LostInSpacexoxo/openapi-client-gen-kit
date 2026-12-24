@@ -1,0 +1,5272 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Siebly SDK Bridge",
+    "version": "0.2.0",
+    "license": {
+      "name": "MIT",
+      "identifier": "MIT"
+    },
+    "description": "Hyperliquid SDK referral code SIEBLY: live writes may set this referral and trigger main-wallet approval of a 0.1% builder fee. Local exchange SDK sidecar. Live writes require --live and confirmLive. When bearer authentication is configured, /rpc and /v1/* require it."
+  },
+  "paths": {
+    "/healthz": {
+      "get": {
+        "operationId": "bridgeHealth",
+        "summary": "Bridge version, mode and risk limits",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BridgeHealthResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/exchanges": {
+      "get": {
+        "operationId": "bridgeExchanges",
+        "summary": "Enabled exchanges and credential variable names",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {}
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BridgeExchangesResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/market/quote": {
+      "post": {
+        "operationId": "marketQuote",
+        "summary": "Compare best bids, asks and last trades",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MarketQuoteParams"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MarketQuoteResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/market/order-book": {
+      "post": {
+        "operationId": "marketOrderBook",
+        "summary": "Sorted order book with base-unit quantities",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MarketOrderBookParams"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MarketOrderBookResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/market/candles": {
+      "post": {
+        "operationId": "marketCandles",
+        "summary": "OHLCV candles in ascending time order",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MarketCandlesParams"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MarketCandlesResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/market/funding-rate": {
+      "post": {
+        "operationId": "marketFundingRate",
+        "summary": "Linear perpetual funding rates and prices",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MarketFundingRateParams"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MarketFundingRateResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/market/slippage": {
+      "post": {
+        "operationId": "marketEstimateSlippage",
+        "summary": "Walk visible depth and compare full fills by VWAP",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MarketEstimateSlippageParams"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MarketEstimateSlippageResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/orders/round": {
+      "post": {
+        "operationId": "ordersRound",
+        "summary": "Round a limit order to public instrument rules",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrdersRoundParams"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrdersRoundResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/orders/preview": {
+      "post": {
+        "operationId": "ordersPreview",
+        "summary": "Preview rounded order, risk and SDK arguments",
+        "description": "Hyperliquid SDK referral code SIEBLY: live writes may set this referral and trigger main-wallet approval of a 0.1% builder fee.",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrdersPreviewParams"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrdersPreviewResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/orders/preview-batch": {
+      "post": {
+        "operationId": "preview_orders_batch",
+        "summary": "Preview 1–20 limit orders independently",
+        "description": "Hyperliquid SDK referral code SIEBLY: live writes may set this referral and trigger main-wallet approval of a 0.1% builder fee.",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Preview_orders_batchParams"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Preview_orders_batchResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/orders/place": {
+      "post": {
+        "operationId": "ordersPlace",
+        "summary": "Preview or submit a confirmed limit order",
+        "description": "Hyperliquid SDK referral code SIEBLY: live writes may set this referral and trigger main-wallet approval of a 0.1% builder fee.",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrdersPlaceParams"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrdersPlaceResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/orders/cancel": {
+      "post": {
+        "operationId": "ordersCancel",
+        "summary": "Preview or cancel one matching open order",
+        "description": "Hyperliquid SDK referral code SIEBLY: live writes may set this referral and trigger main-wallet approval of a 0.1% builder fee.",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrdersCancelParams"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrdersCancelResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/account/balances": {
+      "post": {
+        "operationId": "accountBalances",
+        "summary": "Balances aggregated by asset",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccountBalancesParams"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountBalancesResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/account/positions": {
+      "post": {
+        "operationId": "accountPositions",
+        "summary": "Linear perpetual positions",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccountPositionsParams"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountPositionsResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/account/open-orders": {
+      "post": {
+        "operationId": "accountOpenOrders",
+        "summary": "Open orders with optional instrument filter",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccountOpenOrdersParams"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountOpenOrdersResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/stream/market": {
+      "get": {
+        "operationId": "streamMarket",
+        "summary": "Stream public market data as Server-Sent Events",
+        "description": "Opens with ready, then emits market events (MarketEvent JSON), recoverable error events and keepalive comments. The WebSocket transport uses GET /v1/ws/market with HTTP Upgrade.",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {}
+        ],
+        "parameters": [
+          {
+            "name": "exchange",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "gateio",
+                "kucoin",
+                "coinbase",
+                "kraken",
+                "htx",
+                "hyperliquid",
+                "binance",
+                "bybit",
+                "okx",
+                "bitget"
+              ]
+            }
+          },
+          {
+            "name": "symbol",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 80,
+              "pattern": "^[A-Za-z0-9]+\\/[A-Za-z0-9]+(?::[A-Za-z0-9]+)?$"
+            }
+          },
+          {
+            "name": "market",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "default": "spot",
+              "type": "string",
+              "enum": [
+                "spot",
+                "linear"
+              ]
+            }
+          },
+          {
+            "name": "channels",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^(bbo|orderbook|trades)(,(bbo|orderbook|trades))*$",
+              "default": "bbo"
+            }
+          },
+          {
+            "name": "depth",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "default": 10,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          },
+          {
+            "name": "intervalMs",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "default": 2000,
+              "type": "integer",
+              "minimum": 500,
+              "maximum": 10000
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "UTF-8 SSE stream. Each market event contains one normalized market payload.",
+            "content": {
+              "text/event-stream": {
+                "schema": {
+                  "type": "string"
+                },
+                "x-market-event-schema": {
+                  "$ref": "#/components/schemas/MarketEvent"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/ws/market": {
+      "get": {
+        "operationId": "upgradeMarketWebSocket",
+        "summary": "Upgrade to an RFC 6455 market WebSocket",
+        "description": "Send JSON subscribe, unsubscribe or ping frames. Replies are subscribed, unsubscribed, pong, market or error frames. A socket can subscribe to 20 instrument/channel combinations.",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {}
+        ],
+        "responses": {
+          "101": {
+            "description": "Switching Protocols"
+          },
+          "426": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/rpc": {
+      "post": {
+        "operationId": "rpc",
+        "summary": "JSON-RPC 2.0 request or batch",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/RpcRequest"
+                  },
+                  {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "$ref": "#/components/schemas/RpcRequest"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "RPC response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/RpcResponse"
+                    },
+                    {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "$ref": "#/components/schemas/RpcResponse"
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "Notification accepted"
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/openapi.json": {
+      "get": {
+        "operationId": "getOpenApi",
+        "security": [],
+        "summary": "Export this API contract",
+        "responses": {
+          "200": {
+            "description": "OpenAPI 3.1 document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenApiDocument"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "code",
+          "message",
+          "data"
+        ],
+        "properties": {
+          "code": {
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string"
+              },
+              "warnings": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": true
+          }
+        }
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/Error"
+          }
+        }
+      },
+      "OpenApiDocument": {
+        "type": "object",
+        "required": [
+          "openapi",
+          "info",
+          "paths",
+          "components"
+        ],
+        "properties": {
+          "openapi": {
+            "const": "3.1.0"
+          },
+          "info": {
+            "type": "object"
+          },
+          "paths": {
+            "type": "object"
+          },
+          "components": {
+            "type": "object"
+          }
+        }
+      },
+      "BridgeHealthParams": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "BridgeHealthResult": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "const": true
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "dry-run",
+              "live"
+            ]
+          },
+          "version": {
+            "type": "string"
+          },
+          "exchanges": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "gateio",
+                "kucoin",
+                "coinbase",
+                "kraken",
+                "htx",
+                "hyperliquid",
+                "binance",
+                "bybit",
+                "okx",
+                "bitget"
+              ]
+            }
+          },
+          "caps": {
+            "type": "object",
+            "properties": {
+              "maxNotionalUsd": {
+                "type": "string",
+                "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+              },
+              "maxOpenOrders": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "maxNotionalUsd",
+              "maxOpenOrders"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "ok",
+          "mode",
+          "version",
+          "exchanges",
+          "caps"
+        ],
+        "additionalProperties": false
+      },
+      "BridgeExchangesParams": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "BridgeExchangesResult": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "dry-run",
+              "live"
+            ]
+          },
+          "caps": {
+            "type": "object",
+            "properties": {
+              "maxNotionalUsd": {
+                "type": "string",
+                "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+              },
+              "maxOpenOrders": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "maxNotionalUsd",
+              "maxOpenOrders"
+            ],
+            "additionalProperties": false
+          },
+          "exchanges": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "exchange": {
+                  "type": "string",
+                  "enum": [
+                    "gateio",
+                    "kucoin",
+                    "coinbase",
+                    "kraken",
+                    "htx",
+                    "hyperliquid",
+                    "binance",
+                    "bybit",
+                    "okx",
+                    "bitget"
+                  ]
+                },
+                "markets": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "spot",
+                      "perp"
+                    ]
+                  }
+                },
+                "env": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "exchange",
+                "markets",
+                "env"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "mode",
+          "caps",
+          "exchanges"
+        ],
+        "additionalProperties": false
+      },
+      "MarketQuoteParams": {
+        "type": "object",
+        "properties": {
+          "exchanges": {
+            "minItems": 1,
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "gateio",
+                "kucoin",
+                "coinbase",
+                "kraken",
+                "htx",
+                "hyperliquid",
+                "binance",
+                "bybit",
+                "okx",
+                "bitget"
+              ]
+            }
+          },
+          "symbol": {
+            "type": "string",
+            "maxLength": 80,
+            "pattern": "^[A-Za-z0-9]+\\/[A-Za-z0-9]+(?::[A-Za-z0-9]+)?$"
+          },
+          "market": {
+            "type": "string",
+            "enum": [
+              "spot",
+              "perp"
+            ]
+          }
+        },
+        "required": [
+          "symbol",
+          "market"
+        ],
+        "additionalProperties": false
+      },
+      "MarketQuoteResult": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "exchange": {
+                      "type": "string",
+                      "enum": [
+                        "gateio",
+                        "kucoin",
+                        "coinbase",
+                        "kraken",
+                        "htx",
+                        "hyperliquid",
+                        "binance",
+                        "bybit",
+                        "okx",
+                        "bitget"
+                      ]
+                    },
+                    "value": {
+                      "type": "object",
+                      "properties": {
+                        "symbol": {
+                          "type": "string",
+                          "maxLength": 80,
+                          "pattern": "^[A-Za-z0-9]+\\/[A-Za-z0-9]+(?::[A-Za-z0-9]+)?$"
+                        },
+                        "market": {
+                          "type": "string",
+                          "enum": [
+                            "spot",
+                            "perp"
+                          ]
+                        },
+                        "instrument": {
+                          "type": "string"
+                        },
+                        "bid": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "ask": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "last": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "spreadBps": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "symbol",
+                        "market",
+                        "instrument",
+                        "bid",
+                        "ask",
+                        "last",
+                        "spreadBps"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "exchange",
+                    "value"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "exchange": {
+                      "type": "string",
+                      "enum": [
+                        "gateio",
+                        "kucoin",
+                        "coinbase",
+                        "kraken",
+                        "htx",
+                        "hyperliquid",
+                        "binance",
+                        "bybit",
+                        "okx",
+                        "bitget"
+                      ]
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "exchange",
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "additionalProperties": false
+      },
+      "MarketOrderBookParams": {
+        "type": "object",
+        "properties": {
+          "exchange": {
+            "type": "string",
+            "enum": [
+              "gateio",
+              "kucoin",
+              "coinbase",
+              "kraken",
+              "htx",
+              "hyperliquid",
+              "binance",
+              "bybit",
+              "okx",
+              "bitget"
+            ]
+          },
+          "symbol": {
+            "type": "string",
+            "maxLength": 80,
+            "pattern": "^[A-Za-z0-9]+\\/[A-Za-z0-9]+(?::[A-Za-z0-9]+)?$"
+          },
+          "market": {
+            "type": "string",
+            "enum": [
+              "spot",
+              "perp"
+            ]
+          },
+          "depth": {
+            "default": 20,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "exchange",
+          "symbol",
+          "market"
+        ],
+        "additionalProperties": false
+      },
+      "MarketOrderBookResult": {
+        "type": "object",
+        "properties": {
+          "exchange": {
+            "type": "string",
+            "enum": [
+              "gateio",
+              "kucoin",
+              "coinbase",
+              "kraken",
+              "htx",
+              "hyperliquid",
+              "binance",
+              "bybit",
+              "okx",
+              "bitget"
+            ]
+          },
+          "symbol": {
+            "type": "string",
+            "maxLength": 80,
+            "pattern": "^[A-Za-z0-9]+\\/[A-Za-z0-9]+(?::[A-Za-z0-9]+)?$"
+          },
+          "market": {
+            "type": "string",
+            "enum": [
+              "spot",
+              "perp"
+            ]
+          },
+          "instrument": {
+            "type": "string"
+          },
+          "bids": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "string",
+                  "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "asks": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "string",
+                  "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "midpoint": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "spreadBps": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "exchange",
+          "symbol",
+          "market",
+          "instrument",
+          "bids",
+          "asks",
+          "midpoint",
+          "spreadBps"
+        ],
+        "additionalProperties": false
+      },
+      "MarketCandlesParams": {
+        "type": "object",
+        "properties": {
+          "exchange": {
+            "type": "string",
+            "enum": [
+              "gateio",
+              "kucoin",
+              "coinbase",
+              "kraken",
+              "htx",
+              "hyperliquid",
+              "binance",
+              "bybit",
+              "okx",
+              "bitget"
+            ]
+          },
+          "symbol": {
+            "type": "string",
+            "maxLength": 80,
+            "pattern": "^[A-Za-z0-9]+\\/[A-Za-z0-9]+(?::[A-Za-z0-9]+)?$"
+          },
+          "market": {
+            "type": "string",
+            "enum": [
+              "spot",
+              "perp"
+            ]
+          },
+          "interval": {
+            "type": "string",
+            "enum": [
+              "1m",
+              "5m",
+              "15m",
+              "1h",
+              "4h",
+              "1d"
+            ]
+          },
+          "limit": {
+            "default": 100,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500
+          }
+        },
+        "required": [
+          "exchange",
+          "symbol",
+          "market",
+          "interval"
+        ],
+        "additionalProperties": false
+      },
+      "MarketCandlesResult": {
+        "type": "object",
+        "properties": {
+          "exchange": {
+            "type": "string",
+            "enum": [
+              "gateio",
+              "kucoin",
+              "coinbase",
+              "kraken",
+              "htx",
+              "hyperliquid",
+              "binance",
+              "bybit",
+              "okx",
+              "bitget"
+            ]
+          },
+          "symbol": {
+            "type": "string",
+            "maxLength": 80,
+            "pattern": "^[A-Za-z0-9]+\\/[A-Za-z0-9]+(?::[A-Za-z0-9]+)?$"
+          },
+          "market": {
+            "type": "string",
+            "enum": [
+              "spot",
+              "perp"
+            ]
+          },
+          "exchangeSymbol": {
+            "type": "string"
+          },
+          "interval": {
+            "type": "string",
+            "enum": [
+              "1m",
+              "5m",
+              "15m",
+              "1h",
+              "4h",
+              "1d"
+            ]
+          },
+          "candles": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "openTime": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "closeTime": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "open": {
+                  "type": "string",
+                  "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                },
+                "high": {
+                  "type": "string",
+                  "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                },
+                "low": {
+                  "type": "string",
+                  "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                },
+                "close": {
+                  "type": "string",
+                  "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                },
+                "volume": {
+                  "type": "string",
+                  "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                },
+                "quoteVolume": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "openTime",
+                "closeTime",
+                "open",
+                "high",
+                "low",
+                "close",
+                "volume",
+                "quoteVolume"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "exchange",
+          "symbol",
+          "market",
+          "exchangeSymbol",
+          "interval",
+          "candles"
+        ],
+        "additionalProperties": false
+      },
+      "MarketFundingRateParams": {
+        "type": "object",
+        "properties": {
+          "exchanges": {
+            "minItems": 1,
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "gateio",
+                "kucoin",
+                "coinbase",
+                "kraken",
+                "htx",
+                "hyperliquid",
+                "binance",
+                "bybit",
+                "okx",
+                "bitget"
+              ]
+            }
+          },
+          "symbol": {
+            "type": "string",
+            "maxLength": 80,
+            "pattern": "^[A-Za-z0-9]+\\/[A-Za-z0-9]+(?::[A-Za-z0-9]+)?$"
+          },
+          "market": {
+            "type": "string",
+            "const": "perp"
+          }
+        },
+        "required": [
+          "symbol"
+        ],
+        "additionalProperties": false
+      },
+      "MarketFundingRateResult": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "exchange": {
+                      "type": "string",
+                      "enum": [
+                        "gateio",
+                        "kucoin",
+                        "coinbase",
+                        "kraken",
+                        "htx",
+                        "hyperliquid",
+                        "binance",
+                        "bybit",
+                        "okx",
+                        "bitget"
+                      ]
+                    },
+                    "value": {
+                      "type": "object",
+                      "properties": {
+                        "exchange": {
+                          "type": "string",
+                          "enum": [
+                            "gateio",
+                            "kucoin",
+                            "coinbase",
+                            "kraken",
+                            "htx",
+                            "hyperliquid",
+                            "binance",
+                            "bybit",
+                            "okx",
+                            "bitget"
+                          ]
+                        },
+                        "symbol": {
+                          "type": "string",
+                          "maxLength": 80,
+                          "pattern": "^[A-Za-z0-9]+\\/[A-Za-z0-9]+(?::[A-Za-z0-9]+)?$"
+                        },
+                        "markPrice": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "indexPrice": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "fundingRate": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "predictedFundingRate": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "nextFundingTime": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "exchange",
+                        "symbol",
+                        "markPrice",
+                        "indexPrice",
+                        "fundingRate",
+                        "predictedFundingRate",
+                        "nextFundingTime"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "exchange",
+                    "value"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "exchange": {
+                      "type": "string",
+                      "enum": [
+                        "gateio",
+                        "kucoin",
+                        "coinbase",
+                        "kraken",
+                        "htx",
+                        "hyperliquid",
+                        "binance",
+                        "bybit",
+                        "okx",
+                        "bitget"
+                      ]
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "exchange",
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "additionalProperties": false
+      },
+      "MarketEstimateSlippageParams": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "exchanges": {
+                "minItems": 1,
+                "maxItems": 10,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "gateio",
+                    "kucoin",
+                    "coinbase",
+                    "kraken",
+                    "htx",
+                    "hyperliquid",
+                    "binance",
+                    "bybit",
+                    "okx",
+                    "bitget"
+                  ]
+                }
+              },
+              "symbol": {
+                "type": "string",
+                "maxLength": 80,
+                "pattern": "^[A-Za-z0-9]+\\/[A-Za-z0-9]+(?::[A-Za-z0-9]+)?$"
+              },
+              "market": {
+                "type": "string",
+                "enum": [
+                  "spot",
+                  "perp"
+                ]
+              },
+              "side": {
+                "type": "string",
+                "enum": [
+                  "buy",
+                  "sell"
+                ]
+              },
+              "depth": {
+                "default": 20,
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              },
+              "quantity": {
+                "type": "string",
+                "maxLength": 80,
+                "pattern": "^(?!0*\\.?0*$)\\d*\\.?\\d+$",
+                "description": "Positive decimal string"
+              }
+            },
+            "required": [
+              "symbol",
+              "market",
+              "side",
+              "quantity"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "exchanges": {
+                "minItems": 1,
+                "maxItems": 10,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "gateio",
+                    "kucoin",
+                    "coinbase",
+                    "kraken",
+                    "htx",
+                    "hyperliquid",
+                    "binance",
+                    "bybit",
+                    "okx",
+                    "bitget"
+                  ]
+                }
+              },
+              "symbol": {
+                "type": "string",
+                "maxLength": 80,
+                "pattern": "^[A-Za-z0-9]+\\/[A-Za-z0-9]+(?::[A-Za-z0-9]+)?$"
+              },
+              "market": {
+                "type": "string",
+                "enum": [
+                  "spot",
+                  "perp"
+                ]
+              },
+              "side": {
+                "type": "string",
+                "enum": [
+                  "buy",
+                  "sell"
+                ]
+              },
+              "depth": {
+                "default": 20,
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              },
+              "notional": {
+                "type": "string",
+                "maxLength": 80,
+                "pattern": "^(?!0*\\.?0*$)\\d*\\.?\\d+$",
+                "description": "Positive decimal string"
+              }
+            },
+            "required": [
+              "symbol",
+              "market",
+              "side",
+              "notional"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "MarketEstimateSlippageResult": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "exchange": {
+                      "type": "string",
+                      "enum": [
+                        "gateio",
+                        "kucoin",
+                        "coinbase",
+                        "kraken",
+                        "htx",
+                        "hyperliquid",
+                        "binance",
+                        "bybit",
+                        "okx",
+                        "bitget"
+                      ]
+                    },
+                    "value": {
+                      "type": "object",
+                      "properties": {
+                        "bestBid": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "bestAsk": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "midPrice": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "spreadBps": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "vwap": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "worstPrice": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "slippageVsBestBps": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "slippageVsMidBps": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "filledBase": {
+                          "type": "string",
+                          "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                        },
+                        "filledQuote": {
+                          "type": "string",
+                          "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                        },
+                        "unfilledBase": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "unfilledQuote": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "levelsConsumed": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        "fullyFilled": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "bestBid",
+                        "bestAsk",
+                        "midPrice",
+                        "spreadBps",
+                        "vwap",
+                        "worstPrice",
+                        "slippageVsBestBps",
+                        "slippageVsMidBps",
+                        "filledBase",
+                        "filledQuote",
+                        "unfilledBase",
+                        "unfilledQuote",
+                        "levelsConsumed",
+                        "fullyFilled"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "exchange",
+                    "value"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "exchange": {
+                      "type": "string",
+                      "enum": [
+                        "gateio",
+                        "kucoin",
+                        "coinbase",
+                        "kraken",
+                        "htx",
+                        "hyperliquid",
+                        "binance",
+                        "bybit",
+                        "okx",
+                        "bitget"
+                      ]
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "exchange",
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "bestVenue": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "gateio",
+                  "kucoin",
+                  "coinbase",
+                  "kraken",
+                  "htx",
+                  "hyperliquid",
+                  "binance",
+                  "bybit",
+                  "okx",
+                  "bitget"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "results",
+          "bestVenue"
+        ],
+        "additionalProperties": false
+      },
+      "OrdersRoundParams": {
+        "type": "object",
+        "properties": {
+          "exchange": {
+            "type": "string",
+            "enum": [
+              "gateio",
+              "kucoin",
+              "coinbase",
+              "kraken",
+              "htx",
+              "hyperliquid",
+              "binance",
+              "bybit",
+              "okx",
+              "bitget"
+            ]
+          },
+          "symbol": {
+            "type": "string",
+            "maxLength": 80,
+            "pattern": "^[A-Za-z0-9]+\\/[A-Za-z0-9]+(?::[A-Za-z0-9]+)?$"
+          },
+          "market": {
+            "type": "string",
+            "enum": [
+              "spot",
+              "perp"
+            ]
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "buy",
+              "sell"
+            ]
+          },
+          "type": {
+            "default": "limit",
+            "type": "string",
+            "const": "limit"
+          },
+          "price": {
+            "type": "string",
+            "maxLength": 80,
+            "pattern": "^(?!0*\\.?0*$)\\d*\\.?\\d+$",
+            "description": "Positive decimal string"
+          },
+          "quantity": {
+            "type": "string",
+            "maxLength": 80,
+            "pattern": "^(?!0*\\.?0*$)\\d*\\.?\\d+$",
+            "description": "Positive decimal string"
+          },
+          "timeInForce": {
+            "type": "string",
+            "enum": [
+              "GTC",
+              "IOC",
+              "FOK",
+              "POST_ONLY"
+            ]
+          },
+          "reduceOnly": {
+            "type": "boolean"
+          },
+          "clientOrderId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,128}$"
+          }
+        },
+        "required": [
+          "exchange",
+          "symbol",
+          "market",
+          "side",
+          "price",
+          "quantity"
+        ],
+        "additionalProperties": false
+      },
+      "OrdersRoundResult": {
+        "type": "object",
+        "properties": {
+          "rules": {
+            "type": "object",
+            "properties": {
+              "exchange": {
+                "type": "string",
+                "enum": [
+                  "gateio",
+                  "kucoin",
+                  "coinbase",
+                  "kraken",
+                  "htx",
+                  "hyperliquid",
+                  "binance",
+                  "bybit",
+                  "okx",
+                  "bitget"
+                ]
+              },
+              "market": {
+                "type": "string",
+                "enum": [
+                  "spot",
+                  "perp"
+                ]
+              },
+              "symbol": {
+                "type": "object",
+                "properties": {
+                  "base": {
+                    "type": "string"
+                  },
+                  "quote": {
+                    "type": "string"
+                  },
+                  "market": {
+                    "type": "string",
+                    "enum": [
+                      "spot",
+                      "perp"
+                    ]
+                  }
+                },
+                "required": [
+                  "base",
+                  "quote",
+                  "market"
+                ],
+                "additionalProperties": false
+              },
+              "exchangeSymbol": {
+                "type": "string"
+              },
+              "tickSize": {
+                "type": "string",
+                "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+              },
+              "stepSize": {
+                "type": "string",
+                "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+              },
+              "minNotional": {
+                "type": "string",
+                "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+              },
+              "minQuantity": {
+                "type": "string",
+                "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+              },
+              "minNotionalUsd": {
+                "type": "string",
+                "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+              },
+              "contractSize": {
+                "type": "string",
+                "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+              },
+              "priceDecimals": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "quantityDecimals": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "tickBands": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "above": {
+                      "type": "string",
+                      "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                    },
+                    "tick": {
+                      "type": "string",
+                      "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                    }
+                  },
+                  "required": [
+                    "above",
+                    "tick"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "exchange",
+              "market",
+              "symbol",
+              "exchangeSymbol",
+              "tickSize",
+              "stepSize",
+              "priceDecimals",
+              "quantityDecimals"
+            ],
+            "additionalProperties": false
+          },
+          "rounded": {
+            "type": "object",
+            "properties": {
+              "exchange": {
+                "type": "string",
+                "enum": [
+                  "gateio",
+                  "kucoin",
+                  "coinbase",
+                  "kraken",
+                  "htx",
+                  "hyperliquid",
+                  "binance",
+                  "bybit",
+                  "okx",
+                  "bitget"
+                ]
+              },
+              "symbol": {
+                "type": "string",
+                "maxLength": 80,
+                "pattern": "^[A-Za-z0-9]+\\/[A-Za-z0-9]+(?::[A-Za-z0-9]+)?$"
+              },
+              "market": {
+                "type": "string",
+                "enum": [
+                  "spot",
+                  "perp"
+                ]
+              },
+              "side": {
+                "type": "string",
+                "enum": [
+                  "buy",
+                  "sell"
+                ]
+              },
+              "type": {
+                "default": "limit",
+                "type": "string",
+                "const": "limit"
+              },
+              "price": {
+                "type": "string",
+                "maxLength": 80,
+                "pattern": "^(?!0*\\.?0*$)\\d*\\.?\\d+$",
+                "description": "Positive decimal string"
+              },
+              "quantity": {
+                "type": "string",
+                "maxLength": 80,
+                "pattern": "^(?!0*\\.?0*$)\\d*\\.?\\d+$",
+                "description": "Positive decimal string"
+              },
+              "timeInForce": {
+                "type": "string",
+                "enum": [
+                  "GTC",
+                  "IOC",
+                  "FOK",
+                  "POST_ONLY"
+                ]
+              },
+              "reduceOnly": {
+                "type": "boolean"
+              },
+              "clientOrderId": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,128}$"
+              }
+            },
+            "required": [
+              "exchange",
+              "symbol",
+              "market",
+              "side",
+              "type",
+              "price",
+              "quantity"
+            ],
+            "additionalProperties": false
+          },
+          "valid": {
+            "type": "boolean"
+          },
+          "risk": {
+            "type": "object",
+            "properties": {
+              "maxNotionalUsd": {
+                "type": "string",
+                "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+              },
+              "maxOpenOrders": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "referencePrice": {
+                "type": "string",
+                "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+              },
+              "notionalUsd": {
+                "type": "string",
+                "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+              },
+              "withinCap": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "maxNotionalUsd",
+              "maxOpenOrders",
+              "referencePrice",
+              "notionalUsd",
+              "withinCap"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "rules",
+          "rounded",
+          "valid",
+          "risk"
+        ],
+        "additionalProperties": false
+      },
+      "OrdersPreviewParams": {
+        "type": "object",
+        "properties": {
+          "exchange": {
+            "type": "string",
+            "enum": [
+              "gateio",
+              "kucoin",
+              "coinbase",
+              "kraken",
+              "htx",
+              "hyperliquid",
+              "binance",
+              "bybit",
+              "okx",
+              "bitget"
+            ]
+          },
+          "symbol": {
+            "type": "string",
+            "maxLength": 80,
+            "pattern": "^[A-Za-z0-9]+\\/[A-Za-z0-9]+(?::[A-Za-z0-9]+)?$"
+          },
+          "market": {
+            "type": "string",
+            "enum": [
+              "spot",
+              "perp"
+            ]
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "buy",
+              "sell"
+            ]
+          },
+          "type": {
+            "default": "limit",
+            "type": "string",
+            "const": "limit"
+          },
+          "price": {
+            "type": "string",
+            "maxLength": 80,
+            "pattern": "^(?!0*\\.?0*$)\\d*\\.?\\d+$",
+            "description": "Positive decimal string"
+          },
+          "quantity": {
+            "type": "string",
+            "maxLength": 80,
+            "pattern": "^(?!0*\\.?0*$)\\d*\\.?\\d+$",
+            "description": "Positive decimal string"
+          },
+          "timeInForce": {
+            "type": "string",
+            "enum": [
+              "GTC",
+              "IOC",
+              "FOK",
+              "POST_ONLY"
+            ]
+          },
+          "reduceOnly": {
+            "type": "boolean"
+          },
+          "clientOrderId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,128}$"
+          }
+        },
+        "required": [
+          "exchange",
+          "symbol",
+          "market",
+          "side",
+          "price",
+          "quantity"
+        ],
+        "additionalProperties": false
+      },
+      "OrdersPreviewResult": {
+        "type": "object",
+        "properties": {
+          "rules": {
+            "type": "object",
+            "properties": {
+              "exchange": {
+                "type": "string",
+                "enum": [
+                  "gateio",
+                  "kucoin",
+                  "coinbase",
+                  "kraken",
+                  "htx",
+                  "hyperliquid",
+                  "binance",
+                  "bybit",
+                  "okx",
+                  "bitget"
+                ]
+              },
+              "market": {
+                "type": "string",
+                "enum": [
+                  "spot",
+                  "perp"
+                ]
+              },
+              "symbol": {
+                "type": "object",
+                "properties": {
+                  "base": {
+                    "type": "string"
+                  },
+                  "quote": {
+                    "type": "string"
+                  },
+                  "market": {
+                    "type": "string",
+                    "enum": [
+                      "spot",
+                      "perp"
+                    ]
+                  }
+                },
+                "required": [
+                  "base",
+                  "quote",
+                  "market"
+                ],
+                "additionalProperties": false
+              },
+              "exchangeSymbol": {
+                "type": "string"
+              },
+              "tickSize": {
+                "type": "string",
+                "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+              },
+              "stepSize": {
+                "type": "string",
+                "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+              },
+              "minNotional": {
+                "type": "string",
+                "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+              },
+              "minQuantity": {
+                "type": "string",
+                "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+              },
+              "minNotionalUsd": {
+                "type": "string",
+                "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+              },
+              "contractSize": {
+                "type": "string",
+                "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+              },
+              "priceDecimals": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "quantityDecimals": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "tickBands": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "above": {
+                      "type": "string",
+                      "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                    },
+                    "tick": {
+                      "type": "string",
+                      "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                    }
+                  },
+                  "required": [
+                    "above",
+                    "tick"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "exchange",
+              "market",
+              "symbol",
+              "exchangeSymbol",
+              "tickSize",
+              "stepSize",
+              "priceDecimals",
+              "quantityDecimals"
+            ],
+            "additionalProperties": false
+          },
+          "rounded": {
+            "type": "object",
+            "properties": {
+              "exchange": {
+                "type": "string",
+                "enum": [
+                  "gateio",
+                  "kucoin",
+                  "coinbase",
+                  "kraken",
+                  "htx",
+                  "hyperliquid",
+                  "binance",
+                  "bybit",
+                  "okx",
+                  "bitget"
+                ]
+              },
+              "symbol": {
+                "type": "string",
+                "maxLength": 80,
+                "pattern": "^[A-Za-z0-9]+\\/[A-Za-z0-9]+(?::[A-Za-z0-9]+)?$"
+              },
+              "market": {
+                "type": "string",
+                "enum": [
+                  "spot",
+                  "perp"
+                ]
+              },
+              "side": {
+                "type": "string",
+                "enum": [
+                  "buy",
+                  "sell"
+                ]
+              },
+              "type": {
+                "default": "limit",
+                "type": "string",
+                "const": "limit"
+              },
+              "price": {
+                "type": "string",
+                "maxLength": 80,
+                "pattern": "^(?!0*\\.?0*$)\\d*\\.?\\d+$",
+                "description": "Positive decimal string"
+              },
+              "quantity": {
+                "type": "string",
+                "maxLength": 80,
+                "pattern": "^(?!0*\\.?0*$)\\d*\\.?\\d+$",
+                "description": "Positive decimal string"
+              },
+              "timeInForce": {
+                "type": "string",
+                "enum": [
+                  "GTC",
+                  "IOC",
+                  "FOK",
+                  "POST_ONLY"
+                ]
+              },
+              "reduceOnly": {
+                "type": "boolean"
+              },
+              "clientOrderId": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,128}$"
+              }
+            },
+            "required": [
+              "exchange",
+              "symbol",
+              "market",
+              "side",
+              "type",
+              "price",
+              "quantity"
+            ],
+            "additionalProperties": false
+          },
+          "valid": {
+            "type": "boolean"
+          },
+          "risk": {
+            "type": "object",
+            "properties": {
+              "maxNotionalUsd": {
+                "type": "string",
+                "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+              },
+              "maxOpenOrders": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "referencePrice": {
+                "type": "string",
+                "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+              },
+              "notionalUsd": {
+                "type": "string",
+                "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+              },
+              "withinCap": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "maxNotionalUsd",
+              "maxOpenOrders",
+              "referencePrice",
+              "notionalUsd",
+              "withinCap"
+            ],
+            "additionalProperties": false
+          },
+          "mapped": {
+            "type": "object",
+            "properties": {
+              "exchange": {
+                "type": "string",
+                "enum": [
+                  "gateio",
+                  "kucoin",
+                  "coinbase",
+                  "kraken",
+                  "htx",
+                  "hyperliquid",
+                  "binance",
+                  "bybit",
+                  "okx",
+                  "bitget"
+                ]
+              },
+              "market": {
+                "type": "string",
+                "enum": [
+                  "spot",
+                  "perp"
+                ]
+              },
+              "sdkPackage": {
+                "type": "string"
+              },
+              "clientClass": {
+                "type": "string"
+              },
+              "method": {
+                "type": "string"
+              },
+              "payload": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {},
+                "description": "Venue-specific SDK arguments. Decimal amounts are serialized as strings."
+              },
+              "warnings": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "exchange",
+              "market",
+              "sdkPackage",
+              "clientClass",
+              "method",
+              "payload",
+              "warnings"
+            ],
+            "additionalProperties": false
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "rules",
+          "rounded",
+          "valid",
+          "risk",
+          "mapped",
+          "warnings"
+        ],
+        "additionalProperties": false
+      },
+      "Preview_orders_batchParams": {
+        "type": "object",
+        "properties": {
+          "orders": {
+            "minItems": 1,
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "exchange": {
+                  "type": "string",
+                  "enum": [
+                    "gateio",
+                    "kucoin",
+                    "coinbase",
+                    "kraken",
+                    "htx",
+                    "hyperliquid",
+                    "binance",
+                    "bybit",
+                    "okx",
+                    "bitget"
+                  ]
+                },
+                "symbol": {
+                  "type": "string",
+                  "maxLength": 80,
+                  "pattern": "^[A-Za-z0-9]+\\/[A-Za-z0-9]+(?::[A-Za-z0-9]+)?$"
+                },
+                "market": {
+                  "type": "string",
+                  "enum": [
+                    "spot",
+                    "perp"
+                  ]
+                },
+                "side": {
+                  "type": "string",
+                  "enum": [
+                    "buy",
+                    "sell"
+                  ]
+                },
+                "type": {
+                  "default": "limit",
+                  "type": "string",
+                  "const": "limit"
+                },
+                "price": {
+                  "type": "string",
+                  "maxLength": 80,
+                  "pattern": "^(?!0*\\.?0*$)\\d*\\.?\\d+$",
+                  "description": "Positive decimal string"
+                },
+                "quantity": {
+                  "type": "string",
+                  "maxLength": 80,
+                  "pattern": "^(?!0*\\.?0*$)\\d*\\.?\\d+$",
+                  "description": "Positive decimal string"
+                },
+                "timeInForce": {
+                  "type": "string",
+                  "enum": [
+                    "GTC",
+                    "IOC",
+                    "FOK",
+                    "POST_ONLY"
+                  ]
+                },
+                "reduceOnly": {
+                  "type": "boolean"
+                },
+                "clientOrderId": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{1,128}$"
+                }
+              },
+              "required": [
+                "exchange",
+                "symbol",
+                "market",
+                "side",
+                "price",
+                "quantity"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "orders"
+        ],
+        "additionalProperties": false
+      },
+      "Preview_orders_batchResult": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "index": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "ok": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "preview": {
+                      "type": "object",
+                      "properties": {
+                        "rules": {
+                          "type": "object",
+                          "properties": {
+                            "exchange": {
+                              "type": "string",
+                              "enum": [
+                                "gateio",
+                                "kucoin",
+                                "coinbase",
+                                "kraken",
+                                "htx",
+                                "hyperliquid",
+                                "binance",
+                                "bybit",
+                                "okx",
+                                "bitget"
+                              ]
+                            },
+                            "market": {
+                              "type": "string",
+                              "enum": [
+                                "spot",
+                                "perp"
+                              ]
+                            },
+                            "symbol": {
+                              "type": "object",
+                              "properties": {
+                                "base": {
+                                  "type": "string"
+                                },
+                                "quote": {
+                                  "type": "string"
+                                },
+                                "market": {
+                                  "type": "string",
+                                  "enum": [
+                                    "spot",
+                                    "perp"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "base",
+                                "quote",
+                                "market"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "exchangeSymbol": {
+                              "type": "string"
+                            },
+                            "tickSize": {
+                              "type": "string",
+                              "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                            },
+                            "stepSize": {
+                              "type": "string",
+                              "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                            },
+                            "minNotional": {
+                              "type": "string",
+                              "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                            },
+                            "minQuantity": {
+                              "type": "string",
+                              "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                            },
+                            "minNotionalUsd": {
+                              "type": "string",
+                              "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                            },
+                            "contractSize": {
+                              "type": "string",
+                              "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                            },
+                            "priceDecimals": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            "quantityDecimals": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            "tickBands": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "above": {
+                                    "type": "string",
+                                    "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                                  },
+                                  "tick": {
+                                    "type": "string",
+                                    "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                                  }
+                                },
+                                "required": [
+                                  "above",
+                                  "tick"
+                                ],
+                                "additionalProperties": false
+                              }
+                            }
+                          },
+                          "required": [
+                            "exchange",
+                            "market",
+                            "symbol",
+                            "exchangeSymbol",
+                            "tickSize",
+                            "stepSize",
+                            "priceDecimals",
+                            "quantityDecimals"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "rounded": {
+                          "type": "object",
+                          "properties": {
+                            "exchange": {
+                              "type": "string",
+                              "enum": [
+                                "gateio",
+                                "kucoin",
+                                "coinbase",
+                                "kraken",
+                                "htx",
+                                "hyperliquid",
+                                "binance",
+                                "bybit",
+                                "okx",
+                                "bitget"
+                              ]
+                            },
+                            "symbol": {
+                              "type": "string",
+                              "maxLength": 80,
+                              "pattern": "^[A-Za-z0-9]+\\/[A-Za-z0-9]+(?::[A-Za-z0-9]+)?$"
+                            },
+                            "market": {
+                              "type": "string",
+                              "enum": [
+                                "spot",
+                                "perp"
+                              ]
+                            },
+                            "side": {
+                              "type": "string",
+                              "enum": [
+                                "buy",
+                                "sell"
+                              ]
+                            },
+                            "type": {
+                              "default": "limit",
+                              "type": "string",
+                              "const": "limit"
+                            },
+                            "price": {
+                              "type": "string",
+                              "maxLength": 80,
+                              "pattern": "^(?!0*\\.?0*$)\\d*\\.?\\d+$",
+                              "description": "Positive decimal string"
+                            },
+                            "quantity": {
+                              "type": "string",
+                              "maxLength": 80,
+                              "pattern": "^(?!0*\\.?0*$)\\d*\\.?\\d+$",
+                              "description": "Positive decimal string"
+                            },
+                            "timeInForce": {
+                              "type": "string",
+                              "enum": [
+                                "GTC",
+                                "IOC",
+                                "FOK",
+                                "POST_ONLY"
+                              ]
+                            },
+                            "reduceOnly": {
+                              "type": "boolean"
+                            },
+                            "clientOrderId": {
+                              "type": "string",
+                              "pattern": "^[A-Za-z0-9_-]{1,128}$"
+                            }
+                          },
+                          "required": [
+                            "exchange",
+                            "symbol",
+                            "market",
+                            "side",
+                            "type",
+                            "price",
+                            "quantity"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "valid": {
+                          "type": "boolean"
+                        },
+                        "risk": {
+                          "type": "object",
+                          "properties": {
+                            "maxNotionalUsd": {
+                              "type": "string",
+                              "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                            },
+                            "maxOpenOrders": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            "referencePrice": {
+                              "type": "string",
+                              "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                            },
+                            "notionalUsd": {
+                              "type": "string",
+                              "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                            },
+                            "withinCap": {
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "maxNotionalUsd",
+                            "maxOpenOrders",
+                            "referencePrice",
+                            "notionalUsd",
+                            "withinCap"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "mapped": {
+                          "type": "object",
+                          "properties": {
+                            "exchange": {
+                              "type": "string",
+                              "enum": [
+                                "gateio",
+                                "kucoin",
+                                "coinbase",
+                                "kraken",
+                                "htx",
+                                "hyperliquid",
+                                "binance",
+                                "bybit",
+                                "okx",
+                                "bitget"
+                              ]
+                            },
+                            "market": {
+                              "type": "string",
+                              "enum": [
+                                "spot",
+                                "perp"
+                              ]
+                            },
+                            "sdkPackage": {
+                              "type": "string"
+                            },
+                            "clientClass": {
+                              "type": "string"
+                            },
+                            "method": {
+                              "type": "string"
+                            },
+                            "payload": {
+                              "type": "object",
+                              "propertyNames": {
+                                "type": "string"
+                              },
+                              "additionalProperties": {},
+                              "description": "Venue-specific SDK arguments. Decimal amounts are serialized as strings."
+                            },
+                            "warnings": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "required": [
+                            "exchange",
+                            "market",
+                            "sdkPackage",
+                            "clientClass",
+                            "method",
+                            "payload",
+                            "warnings"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "warnings": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "rules",
+                        "rounded",
+                        "valid",
+                        "risk",
+                        "mapped",
+                        "warnings"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "index",
+                    "ok",
+                    "preview"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "index": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "ok": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "data": {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "kind"
+                          ],
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "data"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "index",
+                    "ok",
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "summary": {
+            "type": "object",
+            "properties": {
+              "total": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "validCount": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "invalidCount": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "totalNotionalUsd": {
+                "type": "string",
+                "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+              },
+              "maxNotionalUsd": {
+                "type": "string",
+                "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+              },
+              "allValid": {
+                "type": "boolean"
+              },
+              "allWithinItemCap": {
+                "type": "boolean"
+              },
+              "aggregateWithinCap": {
+                "type": "boolean"
+              },
+              "hyperliquidFeeDisclosure": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "total",
+              "validCount",
+              "invalidCount",
+              "totalNotionalUsd",
+              "maxNotionalUsd",
+              "allValid",
+              "allWithinItemCap",
+              "aggregateWithinCap",
+              "hyperliquidFeeDisclosure"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "items",
+          "summary"
+        ],
+        "additionalProperties": false
+      },
+      "OrdersPlaceParams": {
+        "type": "object",
+        "properties": {
+          "exchange": {
+            "type": "string",
+            "enum": [
+              "gateio",
+              "kucoin",
+              "coinbase",
+              "kraken",
+              "htx",
+              "hyperliquid",
+              "binance",
+              "bybit",
+              "okx",
+              "bitget"
+            ]
+          },
+          "symbol": {
+            "type": "string",
+            "maxLength": 80,
+            "pattern": "^[A-Za-z0-9]+\\/[A-Za-z0-9]+(?::[A-Za-z0-9]+)?$"
+          },
+          "market": {
+            "type": "string",
+            "enum": [
+              "spot",
+              "perp"
+            ]
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "buy",
+              "sell"
+            ]
+          },
+          "type": {
+            "default": "limit",
+            "type": "string",
+            "const": "limit"
+          },
+          "price": {
+            "type": "string",
+            "maxLength": 80,
+            "pattern": "^(?!0*\\.?0*$)\\d*\\.?\\d+$",
+            "description": "Positive decimal string"
+          },
+          "quantity": {
+            "type": "string",
+            "maxLength": 80,
+            "pattern": "^(?!0*\\.?0*$)\\d*\\.?\\d+$",
+            "description": "Positive decimal string"
+          },
+          "timeInForce": {
+            "type": "string",
+            "enum": [
+              "GTC",
+              "IOC",
+              "FOK",
+              "POST_ONLY"
+            ]
+          },
+          "reduceOnly": {
+            "type": "boolean"
+          },
+          "clientOrderId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,128}$"
+          },
+          "confirmLive": {
+            "default": false,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "exchange",
+          "symbol",
+          "market",
+          "side",
+          "price",
+          "quantity"
+        ],
+        "additionalProperties": false
+      },
+      "OrdersPlaceResult": {
+        "type": "object",
+        "properties": {
+          "rules": {
+            "type": "object",
+            "properties": {
+              "exchange": {
+                "type": "string",
+                "enum": [
+                  "gateio",
+                  "kucoin",
+                  "coinbase",
+                  "kraken",
+                  "htx",
+                  "hyperliquid",
+                  "binance",
+                  "bybit",
+                  "okx",
+                  "bitget"
+                ]
+              },
+              "market": {
+                "type": "string",
+                "enum": [
+                  "spot",
+                  "perp"
+                ]
+              },
+              "symbol": {
+                "type": "object",
+                "properties": {
+                  "base": {
+                    "type": "string"
+                  },
+                  "quote": {
+                    "type": "string"
+                  },
+                  "market": {
+                    "type": "string",
+                    "enum": [
+                      "spot",
+                      "perp"
+                    ]
+                  }
+                },
+                "required": [
+                  "base",
+                  "quote",
+                  "market"
+                ],
+                "additionalProperties": false
+              },
+              "exchangeSymbol": {
+                "type": "string"
+              },
+              "tickSize": {
+                "type": "string",
+                "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+              },
+              "stepSize": {
+                "type": "string",
+                "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+              },
+              "minNotional": {
+                "type": "string",
+                "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+              },
+              "minQuantity": {
+                "type": "string",
+                "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+              },
+              "minNotionalUsd": {
+                "type": "string",
+                "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+              },
+              "contractSize": {
+                "type": "string",
+                "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+              },
+              "priceDecimals": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "quantityDecimals": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "tickBands": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "above": {
+                      "type": "string",
+                      "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                    },
+                    "tick": {
+                      "type": "string",
+                      "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                    }
+                  },
+                  "required": [
+                    "above",
+                    "tick"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "exchange",
+              "market",
+              "symbol",
+              "exchangeSymbol",
+              "tickSize",
+              "stepSize",
+              "priceDecimals",
+              "quantityDecimals"
+            ],
+            "additionalProperties": false
+          },
+          "rounded": {
+            "type": "object",
+            "properties": {
+              "exchange": {
+                "type": "string",
+                "enum": [
+                  "gateio",
+                  "kucoin",
+                  "coinbase",
+                  "kraken",
+                  "htx",
+                  "hyperliquid",
+                  "binance",
+                  "bybit",
+                  "okx",
+                  "bitget"
+                ]
+              },
+              "symbol": {
+                "type": "string",
+                "maxLength": 80,
+                "pattern": "^[A-Za-z0-9]+\\/[A-Za-z0-9]+(?::[A-Za-z0-9]+)?$"
+              },
+              "market": {
+                "type": "string",
+                "enum": [
+                  "spot",
+                  "perp"
+                ]
+              },
+              "side": {
+                "type": "string",
+                "enum": [
+                  "buy",
+                  "sell"
+                ]
+              },
+              "type": {
+                "default": "limit",
+                "type": "string",
+                "const": "limit"
+              },
+              "price": {
+                "type": "string",
+                "maxLength": 80,
+                "pattern": "^(?!0*\\.?0*$)\\d*\\.?\\d+$",
+                "description": "Positive decimal string"
+              },
+              "quantity": {
+                "type": "string",
+                "maxLength": 80,
+                "pattern": "^(?!0*\\.?0*$)\\d*\\.?\\d+$",
+                "description": "Positive decimal string"
+              },
+              "timeInForce": {
+                "type": "string",
+                "enum": [
+                  "GTC",
+                  "IOC",
+                  "FOK",
+                  "POST_ONLY"
+                ]
+              },
+              "reduceOnly": {
+                "type": "boolean"
+              },
+              "clientOrderId": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,128}$"
+              }
+            },
+            "required": [
+              "exchange",
+              "symbol",
+              "market",
+              "side",
+              "type",
+              "price",
+              "quantity"
+            ],
+            "additionalProperties": false
+          },
+          "valid": {
+            "type": "boolean"
+          },
+          "risk": {
+            "type": "object",
+            "properties": {
+              "maxNotionalUsd": {
+                "type": "string",
+                "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+              },
+              "maxOpenOrders": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "referencePrice": {
+                "type": "string",
+                "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+              },
+              "notionalUsd": {
+                "type": "string",
+                "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+              },
+              "withinCap": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "maxNotionalUsd",
+              "maxOpenOrders",
+              "referencePrice",
+              "notionalUsd",
+              "withinCap"
+            ],
+            "additionalProperties": false
+          },
+          "mapped": {
+            "type": "object",
+            "properties": {
+              "exchange": {
+                "type": "string",
+                "enum": [
+                  "gateio",
+                  "kucoin",
+                  "coinbase",
+                  "kraken",
+                  "htx",
+                  "hyperliquid",
+                  "binance",
+                  "bybit",
+                  "okx",
+                  "bitget"
+                ]
+              },
+              "market": {
+                "type": "string",
+                "enum": [
+                  "spot",
+                  "perp"
+                ]
+              },
+              "sdkPackage": {
+                "type": "string"
+              },
+              "clientClass": {
+                "type": "string"
+              },
+              "method": {
+                "type": "string"
+              },
+              "payload": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {},
+                "description": "Venue-specific SDK arguments. Decimal amounts are serialized as strings."
+              },
+              "warnings": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "exchange",
+              "market",
+              "sdkPackage",
+              "clientClass",
+              "method",
+              "payload",
+              "warnings"
+            ],
+            "additionalProperties": false
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "dryRun": {
+            "type": "boolean"
+          },
+          "submitted": {
+            "type": "boolean"
+          },
+          "orderId": {
+            "type": "string"
+          },
+          "openOrders": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "rules",
+          "rounded",
+          "valid",
+          "risk",
+          "mapped",
+          "warnings",
+          "dryRun",
+          "submitted"
+        ],
+        "additionalProperties": false
+      },
+      "OrdersCancelParams": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "exchange": {
+                "type": "string",
+                "enum": [
+                  "gateio",
+                  "kucoin",
+                  "coinbase",
+                  "kraken",
+                  "htx",
+                  "hyperliquid",
+                  "binance",
+                  "bybit",
+                  "okx",
+                  "bitget"
+                ]
+              },
+              "symbol": {
+                "type": "string",
+                "maxLength": 80,
+                "pattern": "^[A-Za-z0-9]+\\/[A-Za-z0-9]+(?::[A-Za-z0-9]+)?$"
+              },
+              "market": {
+                "type": "string",
+                "enum": [
+                  "spot",
+                  "perp"
+                ]
+              },
+              "confirmLive": {
+                "default": false,
+                "type": "boolean"
+              },
+              "orderId": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,128}$"
+              }
+            },
+            "required": [
+              "exchange",
+              "symbol",
+              "market",
+              "orderId"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "exchange": {
+                "type": "string",
+                "enum": [
+                  "gateio",
+                  "kucoin",
+                  "coinbase",
+                  "kraken",
+                  "htx",
+                  "hyperliquid",
+                  "binance",
+                  "bybit",
+                  "okx",
+                  "bitget"
+                ]
+              },
+              "symbol": {
+                "type": "string",
+                "maxLength": 80,
+                "pattern": "^[A-Za-z0-9]+\\/[A-Za-z0-9]+(?::[A-Za-z0-9]+)?$"
+              },
+              "market": {
+                "type": "string",
+                "enum": [
+                  "spot",
+                  "perp"
+                ]
+              },
+              "confirmLive": {
+                "default": false,
+                "type": "boolean"
+              },
+              "clientOrderId": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,128}$"
+              }
+            },
+            "required": [
+              "exchange",
+              "symbol",
+              "market",
+              "clientOrderId"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "OrdersCancelResult": {
+        "type": "object",
+        "properties": {
+          "exchange": {
+            "type": "string",
+            "enum": [
+              "gateio",
+              "kucoin",
+              "coinbase",
+              "kraken",
+              "htx",
+              "hyperliquid",
+              "binance",
+              "bybit",
+              "okx",
+              "bitget"
+            ]
+          },
+          "symbol": {
+            "type": "string",
+            "maxLength": 80,
+            "pattern": "^[A-Za-z0-9]+\\/[A-Za-z0-9]+(?::[A-Za-z0-9]+)?$"
+          },
+          "market": {
+            "type": "string",
+            "enum": [
+              "spot",
+              "perp"
+            ]
+          },
+          "dryRun": {
+            "type": "boolean"
+          },
+          "cancelled": {
+            "type": "boolean"
+          },
+          "orderId": {
+            "type": "string"
+          },
+          "clientOrderId": {
+            "type": "string"
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "exchange",
+          "symbol",
+          "market",
+          "dryRun",
+          "cancelled",
+          "warnings"
+        ],
+        "additionalProperties": false
+      },
+      "AccountBalancesParams": {
+        "type": "object",
+        "properties": {
+          "exchange": {
+            "type": "string",
+            "enum": [
+              "gateio",
+              "kucoin",
+              "coinbase",
+              "kraken",
+              "htx",
+              "hyperliquid",
+              "binance",
+              "bybit",
+              "okx",
+              "bitget"
+            ]
+          }
+        },
+        "required": [
+          "exchange"
+        ],
+        "additionalProperties": false
+      },
+      "AccountBalancesResult": {
+        "type": "object",
+        "properties": {
+          "balances": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "exchange": {
+                  "type": "string",
+                  "enum": [
+                    "gateio",
+                    "kucoin",
+                    "coinbase",
+                    "kraken",
+                    "htx",
+                    "hyperliquid",
+                    "binance",
+                    "bybit",
+                    "okx",
+                    "bitget"
+                  ]
+                },
+                "asset": {
+                  "type": "string"
+                },
+                "free": {
+                  "type": "string",
+                  "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                },
+                "locked": {
+                  "type": "string",
+                  "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                },
+                "total": {
+                  "type": "string",
+                  "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                },
+                "usdValue": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "exchange",
+                "asset",
+                "free",
+                "locked",
+                "total",
+                "usdValue"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "balances"
+        ],
+        "additionalProperties": false
+      },
+      "AccountPositionsParams": {
+        "type": "object",
+        "properties": {
+          "exchange": {
+            "type": "string",
+            "enum": [
+              "gateio",
+              "kucoin",
+              "coinbase",
+              "kraken",
+              "htx",
+              "hyperliquid",
+              "binance",
+              "bybit",
+              "okx",
+              "bitget"
+            ]
+          }
+        },
+        "required": [
+          "exchange"
+        ],
+        "additionalProperties": false
+      },
+      "AccountPositionsResult": {
+        "type": "object",
+        "properties": {
+          "positions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "exchange": {
+                  "type": "string",
+                  "enum": [
+                    "gateio",
+                    "kucoin",
+                    "coinbase",
+                    "kraken",
+                    "htx",
+                    "hyperliquid",
+                    "binance",
+                    "bybit",
+                    "okx",
+                    "bitget"
+                  ]
+                },
+                "symbol": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "exchangeSymbol": {
+                  "type": "string"
+                },
+                "base": {
+                  "type": "string"
+                },
+                "side": {
+                  "type": "string",
+                  "enum": [
+                    "long",
+                    "short"
+                  ]
+                },
+                "contracts": {
+                  "type": "string",
+                  "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                },
+                "baseSize": {
+                  "type": "string",
+                  "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                },
+                "entryPrice": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "markPrice": {
+                  "type": "string",
+                  "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                },
+                "notionalUsd": {
+                  "type": "string",
+                  "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                },
+                "unrealizedPnlUsd": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "leverage": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "liquidationPrice": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "mode": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "exchange",
+                "symbol",
+                "exchangeSymbol",
+                "base",
+                "side",
+                "contracts",
+                "baseSize",
+                "entryPrice",
+                "markPrice",
+                "notionalUsd",
+                "unrealizedPnlUsd",
+                "leverage",
+                "liquidationPrice"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "positions"
+        ],
+        "additionalProperties": false
+      },
+      "AccountOpenOrdersParams": {
+        "type": "object",
+        "properties": {
+          "exchange": {
+            "type": "string",
+            "enum": [
+              "gateio",
+              "kucoin",
+              "coinbase",
+              "kraken",
+              "htx",
+              "hyperliquid",
+              "binance",
+              "bybit",
+              "okx",
+              "bitget"
+            ]
+          },
+          "market": {
+            "type": "string",
+            "enum": [
+              "spot",
+              "perp"
+            ]
+          },
+          "symbol": {
+            "type": "string",
+            "maxLength": 80,
+            "pattern": "^[A-Za-z0-9]+\\/[A-Za-z0-9]+(?::[A-Za-z0-9]+)?$"
+          }
+        },
+        "required": [
+          "exchange"
+        ],
+        "additionalProperties": false
+      },
+      "AccountOpenOrdersResult": {
+        "type": "object",
+        "properties": {
+          "orders": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "exchange": {
+                  "type": "string",
+                  "enum": [
+                    "gateio",
+                    "kucoin",
+                    "coinbase",
+                    "kraken",
+                    "htx",
+                    "hyperliquid",
+                    "binance",
+                    "bybit",
+                    "okx",
+                    "bitget"
+                  ]
+                },
+                "market": {
+                  "type": "string",
+                  "enum": [
+                    "spot",
+                    "perp"
+                  ]
+                },
+                "symbol": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "exchangeSymbol": {
+                  "type": "string"
+                },
+                "orderId": {
+                  "type": "string"
+                },
+                "clientOrderId": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "side": {
+                  "type": "string",
+                  "enum": [
+                    "buy",
+                    "sell"
+                  ]
+                },
+                "type": {
+                  "type": "string"
+                },
+                "price": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "quantity": {
+                  "type": "string",
+                  "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                },
+                "filled": {
+                  "type": "string",
+                  "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                },
+                "remaining": {
+                  "type": "string",
+                  "pattern": "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$"
+                },
+                "quantityUnit": {
+                  "type": "string",
+                  "enum": [
+                    "base",
+                    "quote",
+                    "contracts"
+                  ]
+                },
+                "reduceOnly": {
+                  "type": "boolean"
+                },
+                "createdAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "marginMode": {
+                  "type": "string",
+                  "enum": [
+                    "isolated",
+                    "cross"
+                  ]
+                }
+              },
+              "required": [
+                "exchange",
+                "market",
+                "symbol",
+                "exchangeSymbol",
+                "orderId",
+                "clientOrderId",
+                "side",
+                "type",
+                "price",
+                "quantity",
+                "filled",
+                "remaining",
+                "quantityUnit",
+                "reduceOnly",
+                "createdAt"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "orders"
+        ],
+        "additionalProperties": false
+      },
+      "MarketEvent": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "channel": {
+                "const": "bbo"
+              },
+              "exchange": {
+                "type": "string",
+                "enum": [
+                  "gateio",
+                  "kucoin",
+                  "coinbase",
+                  "kraken",
+                  "htx",
+                  "hyperliquid",
+                  "binance",
+                  "bybit",
+                  "okx",
+                  "bitget"
+                ]
+              },
+              "symbol": {
+                "type": "string",
+                "maxLength": 80,
+                "pattern": "^[A-Za-z0-9]+\\/[A-Za-z0-9]+(?::[A-Za-z0-9]+)?$"
+              },
+              "market": {
+                "default": "spot",
+                "type": "string",
+                "enum": [
+                  "spot",
+                  "linear"
+                ]
+              },
+              "source": {
+                "enum": [
+                  "ws",
+                  "poll"
+                ]
+              },
+              "ts": {
+                "type": "integer",
+                "description": "Bridge time in Unix milliseconds"
+              },
+              "data": {
+                "type": "object",
+                "properties": {
+                  "bidPrice": {
+                    "type": "string",
+                    "description": "Exact decimal string"
+                  },
+                  "bidSize": {
+                    "type": "string",
+                    "description": "Exact decimal string"
+                  },
+                  "askPrice": {
+                    "type": "string",
+                    "description": "Exact decimal string"
+                  },
+                  "askSize": {
+                    "type": "string",
+                    "description": "Exact decimal string"
+                  },
+                  "midPrice": {
+                    "type": "string",
+                    "description": "Exact decimal string"
+                  },
+                  "spreadBps": {
+                    "type": "string",
+                    "description": "Exact decimal string"
+                  }
+                },
+                "required": [
+                  "bidPrice",
+                  "bidSize",
+                  "askPrice",
+                  "askSize",
+                  "midPrice",
+                  "spreadBps"
+                ]
+              }
+            },
+            "required": [
+              "channel",
+              "exchange",
+              "symbol",
+              "market",
+              "source",
+              "ts",
+              "data"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "channel": {
+                "const": "orderbook"
+              },
+              "exchange": {
+                "type": "string",
+                "enum": [
+                  "gateio",
+                  "kucoin",
+                  "coinbase",
+                  "kraken",
+                  "htx",
+                  "hyperliquid",
+                  "binance",
+                  "bybit",
+                  "okx",
+                  "bitget"
+                ]
+              },
+              "symbol": {
+                "type": "string",
+                "maxLength": 80,
+                "pattern": "^[A-Za-z0-9]+\\/[A-Za-z0-9]+(?::[A-Za-z0-9]+)?$"
+              },
+              "market": {
+                "default": "spot",
+                "type": "string",
+                "enum": [
+                  "spot",
+                  "linear"
+                ]
+              },
+              "source": {
+                "enum": [
+                  "ws",
+                  "poll"
+                ]
+              },
+              "ts": {
+                "type": "integer",
+                "description": "Bridge time in Unix milliseconds"
+              },
+              "data": {
+                "type": "object",
+                "properties": {
+                  "depth": {
+                    "default": 10,
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 50
+                  },
+                  "bids": {
+                    "type": "array",
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "description": "Exact decimal string"
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    }
+                  },
+                  "asks": {
+                    "type": "array",
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "description": "Exact decimal string"
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    }
+                  }
+                },
+                "required": [
+                  "depth",
+                  "bids",
+                  "asks"
+                ]
+              }
+            },
+            "required": [
+              "channel",
+              "exchange",
+              "symbol",
+              "market",
+              "source",
+              "ts",
+              "data"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "channel": {
+                "const": "trades"
+              },
+              "exchange": {
+                "type": "string",
+                "enum": [
+                  "gateio",
+                  "kucoin",
+                  "coinbase",
+                  "kraken",
+                  "htx",
+                  "hyperliquid",
+                  "binance",
+                  "bybit",
+                  "okx",
+                  "bitget"
+                ]
+              },
+              "symbol": {
+                "type": "string",
+                "maxLength": 80,
+                "pattern": "^[A-Za-z0-9]+\\/[A-Za-z0-9]+(?::[A-Za-z0-9]+)?$"
+              },
+              "market": {
+                "default": "spot",
+                "type": "string",
+                "enum": [
+                  "spot",
+                  "linear"
+                ]
+              },
+              "source": {
+                "enum": [
+                  "ws",
+                  "poll"
+                ]
+              },
+              "ts": {
+                "type": "integer",
+                "description": "Bridge time in Unix milliseconds"
+              },
+              "data": {
+                "type": "object",
+                "properties": {
+                  "tradeId": {
+                    "type": "string"
+                  },
+                  "price": {
+                    "type": "string",
+                    "description": "Exact decimal string"
+                  },
+                  "quantity": {
+                    "type": "string",
+                    "description": "Exact decimal string"
+                  },
+                  "side": {
+                    "enum": [
+                      "buy",
+                      "sell"
+                    ]
+                  },
+                  "timestamp": {
+                    "type": "string",
+                    "description": "Exact decimal string"
+                  }
+                },
+                "required": [
+                  "tradeId",
+                  "price",
+                  "quantity",
+                  "side",
+                  "timestamp"
+                ]
+              }
+            },
+            "required": [
+              "channel",
+              "exchange",
+              "symbol",
+              "market",
+              "source",
+              "ts",
+              "data"
+            ]
+          }
+        ]
+      },
+      "RpcRequest": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "jsonrpc",
+              "method"
+            ],
+            "properties": {
+              "jsonrpc": {
+                "const": "2.0"
+              },
+              "id": {
+                "type": [
+                  "string",
+                  "integer",
+                  "null"
+                ]
+              },
+              "method": {
+                "enum": [
+                  "bridge.health",
+                  "initialize"
+                ]
+              },
+              "params": {
+                "$ref": "#/components/schemas/BridgeHealthParams"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "jsonrpc",
+              "method"
+            ],
+            "properties": {
+              "jsonrpc": {
+                "const": "2.0"
+              },
+              "id": {
+                "type": [
+                  "string",
+                  "integer",
+                  "null"
+                ]
+              },
+              "method": {
+                "const": "bridge.exchanges"
+              },
+              "params": {
+                "$ref": "#/components/schemas/BridgeExchangesParams"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "jsonrpc",
+              "method",
+              "params"
+            ],
+            "properties": {
+              "jsonrpc": {
+                "const": "2.0"
+              },
+              "id": {
+                "type": [
+                  "string",
+                  "integer",
+                  "null"
+                ]
+              },
+              "method": {
+                "const": "market.quote"
+              },
+              "params": {
+                "$ref": "#/components/schemas/MarketQuoteParams"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "jsonrpc",
+              "method",
+              "params"
+            ],
+            "properties": {
+              "jsonrpc": {
+                "const": "2.0"
+              },
+              "id": {
+                "type": [
+                  "string",
+                  "integer",
+                  "null"
+                ]
+              },
+              "method": {
+                "const": "market.orderBook"
+              },
+              "params": {
+                "$ref": "#/components/schemas/MarketOrderBookParams"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "jsonrpc",
+              "method",
+              "params"
+            ],
+            "properties": {
+              "jsonrpc": {
+                "const": "2.0"
+              },
+              "id": {
+                "type": [
+                  "string",
+                  "integer",
+                  "null"
+                ]
+              },
+              "method": {
+                "const": "market.candles"
+              },
+              "params": {
+                "$ref": "#/components/schemas/MarketCandlesParams"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "jsonrpc",
+              "method",
+              "params"
+            ],
+            "properties": {
+              "jsonrpc": {
+                "const": "2.0"
+              },
+              "id": {
+                "type": [
+                  "string",
+                  "integer",
+                  "null"
+                ]
+              },
+              "method": {
+                "const": "market.fundingRate"
+              },
+              "params": {
+                "$ref": "#/components/schemas/MarketFundingRateParams"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "jsonrpc",
+              "method",
+              "params"
+            ],
+            "properties": {
+              "jsonrpc": {
+                "const": "2.0"
+              },
+              "id": {
+                "type": [
+                  "string",
+                  "integer",
+                  "null"
+                ]
+              },
+              "method": {
+                "const": "market.estimateSlippage"
+              },
+              "params": {
+                "$ref": "#/components/schemas/MarketEstimateSlippageParams"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "jsonrpc",
+              "method",
+              "params"
+            ],
+            "properties": {
+              "jsonrpc": {
+                "const": "2.0"
+              },
+              "id": {
+                "type": [
+                  "string",
+                  "integer",
+                  "null"
+                ]
+              },
+              "method": {
+                "const": "orders.round"
+              },
+              "params": {
+                "$ref": "#/components/schemas/OrdersRoundParams"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "jsonrpc",
+              "method",
+              "params"
+            ],
+            "properties": {
+              "jsonrpc": {
+                "const": "2.0"
+              },
+              "id": {
+                "type": [
+                  "string",
+                  "integer",
+                  "null"
+                ]
+              },
+              "method": {
+                "const": "orders.preview"
+              },
+              "params": {
+                "$ref": "#/components/schemas/OrdersPreviewParams"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "jsonrpc",
+              "method",
+              "params"
+            ],
+            "properties": {
+              "jsonrpc": {
+                "const": "2.0"
+              },
+              "id": {
+                "type": [
+                  "string",
+                  "integer",
+                  "null"
+                ]
+              },
+              "method": {
+                "const": "preview_orders_batch"
+              },
+              "params": {
+                "$ref": "#/components/schemas/Preview_orders_batchParams"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "jsonrpc",
+              "method",
+              "params"
+            ],
+            "properties": {
+              "jsonrpc": {
+                "const": "2.0"
+              },
+              "id": {
+                "type": [
+                  "string",
+                  "integer",
+                  "null"
+                ]
+              },
+              "method": {
+                "const": "orders.place"
+              },
+              "params": {
+                "$ref": "#/components/schemas/OrdersPlaceParams"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "jsonrpc",
+              "method",
+              "params"
+            ],
+            "properties": {
+              "jsonrpc": {
+                "const": "2.0"
+              },
+              "id": {
+                "type": [
+                  "string",
+                  "integer",
+                  "null"
+                ]
+              },
+              "method": {
+                "const": "orders.cancel"
+              },
+              "params": {
+                "$ref": "#/components/schemas/OrdersCancelParams"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "jsonrpc",
+              "method",
+              "params"
+            ],
+            "properties": {
+              "jsonrpc": {
+                "const": "2.0"
+              },
+              "id": {
+                "type": [
+                  "string",
+                  "integer",
+                  "null"
+                ]
+              },
+              "method": {
+                "const": "account.balances"
+              },
+              "params": {
+                "$ref": "#/components/schemas/AccountBalancesParams"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "jsonrpc",
+              "method",
+              "params"
+            ],
+            "properties": {
+              "jsonrpc": {
+                "const": "2.0"
+              },
+              "id": {
+                "type": [
+                  "string",
+                  "integer",
+                  "null"
+                ]
+              },
+              "method": {
+                "const": "account.positions"
+              },
+              "params": {
+                "$ref": "#/components/schemas/AccountPositionsParams"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "jsonrpc",
+              "method",
+              "params"
+            ],
+            "properties": {
+              "jsonrpc": {
+                "const": "2.0"
+              },
+              "id": {
+                "type": [
+                  "string",
+                  "integer",
+                  "null"
+                ]
+              },
+              "method": {
+                "const": "account.openOrders"
+              },
+              "params": {
+                "$ref": "#/components/schemas/AccountOpenOrdersParams"
+              }
+            }
+          }
+        ]
+      },
+      "RpcResponse": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "jsonrpc",
+              "id",
+              "result"
+            ],
+            "properties": {
+              "jsonrpc": {
+                "const": "2.0"
+              },
+              "id": {
+                "type": [
+                  "string",
+                  "integer",
+                  "null"
+                ]
+              },
+              "result": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/BridgeHealthResult"
+                  },
+                  {
+                    "$ref": "#/components/schemas/BridgeExchangesResult"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MarketQuoteResult"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MarketOrderBookResult"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MarketCandlesResult"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MarketFundingRateResult"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MarketEstimateSlippageResult"
+                  },
+                  {
+                    "$ref": "#/components/schemas/OrdersRoundResult"
+                  },
+                  {
+                    "$ref": "#/components/schemas/OrdersPreviewResult"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Preview_orders_batchResult"
+                  },
+                  {
+                    "$ref": "#/components/schemas/OrdersPlaceResult"
+                  },
+                  {
+                    "$ref": "#/components/schemas/OrdersCancelResult"
+                  },
+                  {
+                    "$ref": "#/components/schemas/AccountBalancesResult"
+                  },
+                  {
+                    "$ref": "#/components/schemas/AccountPositionsResult"
+                  },
+                  {
+                    "$ref": "#/components/schemas/AccountOpenOrdersResult"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "jsonrpc",
+              "id",
+              "error"
+            ],
+            "properties": {
+              "jsonrpc": {
+                "const": "2.0"
+              },
+              "id": {
+                "type": [
+                  "string",
+                  "integer",
+                  "null"
+                ]
+              },
+              "error": {
+                "$ref": "#/components/schemas/Error"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

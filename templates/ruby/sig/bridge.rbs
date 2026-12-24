@@ -1,0 +1,7 @@
+module SieblyBridge
+__MODELS__
+
+  class Client
+__METHODS__
+  end
+end

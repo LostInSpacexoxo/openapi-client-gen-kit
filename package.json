@@ -1,0 +1,45 @@
+{
+  "name": "openapi-client-gen-kit",
+  "version": "0.1.0",
+  "description": "Typed client starter kits for the Siebly SDK Bridge HTTP API",
+  "license": "MIT",
+  "repository": "github:LostInSpacexoxo/openapi-client-gen-kit",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "openapi-client-gen-kit": "dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "spec",
+    "templates",
+    "configs"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "prepare": "npm run build",
+    "test": "npm run build && node --import ./test/offline.mjs --test test/*.test.mjs",
+    "test:live": "node scripts/live.mjs",
+    "verify:package": "node scripts/verify-package.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.0",
+    "tree-sitter-wasms": "^0.1.13",
+    "typescript": "~5.9.3",
+    "web-tree-sitter": "^0.22.6"
+  },
+  "dependencies": {
+    "@apidevtools/openapi-schemas": "2.1.0",
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1"
+  }
+}
