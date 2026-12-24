@@ -1,0 +1,5 @@
+generatorName: java
+inputSpec: spec/siebly-sdk-bridge-openapi.json
+outputDir: generated/java
+additionalProperties:
+  hideGenerationTimestamp: true

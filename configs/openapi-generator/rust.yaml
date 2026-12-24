@@ -1,0 +1,5 @@
+generatorName: rust
+inputSpec: spec/siebly-sdk-bridge-openapi.json
+outputDir: generated/rust
+additionalProperties:
+  hideGenerationTimestamp: true

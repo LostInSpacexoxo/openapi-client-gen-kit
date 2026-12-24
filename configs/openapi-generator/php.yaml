@@ -1,0 +1,5 @@
+generatorName: php
+inputSpec: spec/siebly-sdk-bridge-openapi.json
+outputDir: generated/php
+additionalProperties:
+  hideGenerationTimestamp: true

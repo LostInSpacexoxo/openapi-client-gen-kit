@@ -1,0 +1,5 @@
+generatorName: ruby
+inputSpec: spec/siebly-sdk-bridge-openapi.json
+outputDir: generated/ruby
+additionalProperties:
+  hideGenerationTimestamp: true

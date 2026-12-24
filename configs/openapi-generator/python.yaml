@@ -1,0 +1,5 @@
+generatorName: python
+inputSpec: spec/siebly-sdk-bridge-openapi.json
+outputDir: generated/python
+additionalProperties:
+  hideGenerationTimestamp: true

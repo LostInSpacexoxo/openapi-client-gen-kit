@@ -1,0 +1,5 @@
+generatorName: csharp
+inputSpec: spec/siebly-sdk-bridge-openapi.json
+outputDir: generated/csharp
+additionalProperties:
+  hideGenerationTimestamp: true

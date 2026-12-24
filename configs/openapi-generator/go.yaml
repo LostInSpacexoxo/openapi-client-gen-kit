@@ -1,0 +1,5 @@
+generatorName: go
+inputSpec: spec/siebly-sdk-bridge-openapi.json
+outputDir: generated/go
+additionalProperties:
+  hideGenerationTimestamp: true
