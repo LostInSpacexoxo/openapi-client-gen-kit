@@ -103,12 +103,39 @@ Teams already using OpenAPI Generator can use the YAML configs from the reposito
 
 ## Verification
 
-Python, Go and Rust were exercised end to end against a running v0.2.0 bridge on loopback. Its Binance SDK fixture supplied public market responses with external TCP blocked. The following lines are the observed output with fixture quantity `0.1`. The prices are fixture values.
+Python, Go and Rust were exercised end to end against a live keyless `siebly-sdk-bridge` v0.2.0 instance across all ten exchanges (30/30 live probes passed on 25 Dec 2026):
 
 ```text
-python binance bid=99 ask=101 preview=true dryRun=true
-go binance bid=99 ask=101 preview=true dryRun=true
-rust binance bid=99 ask=101 preview=true dryRun=true
+python gateio bid=49217.9 ask=49218 preview=true dryRun=true
+python kucoin bid=49137.1 ask=49137.2 preview=true dryRun=true
+python coinbase bid=49190.21 ask=49190.22 preview=true dryRun=true
+python kraken bid=49192.2 ask=49192.3 preview=true dryRun=true
+python htx bid=49187.86 ask=49187.87 preview=true dryRun=true
+python hyperliquid bid=49189 ask=49198 preview=true dryRun=true
+python binance bid=49224.96 ask=49224.97 preview=true dryRun=true
+python bybit bid=49222.5 ask=49225 preview=true dryRun=true
+python okx bid=49229.7 ask=49229.8 preview=true dryRun=true
+python bitget bid=49221.55 ask=49224.6 preview=true dryRun=true
+go gateio bid=49224.9 ask=49232 preview=true dryRun=true
+go kucoin bid=49137.2 ask=49137.3 preview=true dryRun=true
+go coinbase bid=49201.11 ask=49201.12 preview=true dryRun=true
+go kraken bid=49200.4 ask=49200.5 preview=true dryRun=true
+go htx bid=49199.69 ask=49199.7 preview=true dryRun=true
+go hyperliquid bid=49203 ask=49204 preview=true dryRun=true
+go binance bid=49234.28 ask=49234.29 preview=true dryRun=true
+go bybit bid=49228.9 ask=49229 preview=true dryRun=true
+go okx bid=49229.2 ask=49229.3 preview=true dryRun=true
+go bitget bid=49224.59 ask=49224.6 preview=true dryRun=true
+rust gateio bid=49223.8 ask=49223.9 preview=true dryRun=true
+rust kucoin bid=49138.9 ask=49139 preview=true dryRun=true
+rust coinbase bid=49202.26 ask=49202.27 preview=true dryRun=true
+rust kraken bid=49198 ask=49198.1 preview=true dryRun=true
+rust htx bid=49202.99 ask=49203 preview=true dryRun=true
+rust hyperliquid bid=49206 ask=49207 preview=true dryRun=true
+rust binance bid=49237.86 ask=49237.87 preview=true dryRun=true
+rust bybit bid=49233 ask=49233.1 preview=true dryRun=true
+rust okx bid=49239.6 ask=49239.7 preview=true dryRun=true
+rust bitget bid=49233.64 ask=49233.65 preview=true dryRun=true
 ```
 
 The offline integration suite also runs the generated language tests against an authenticated mock HTTP bridge, including a rejected request, typed error details and a price with 18 fractional digits. C#, Java, PHP and Ruby are template-generated and syntax/structure-checked. E2E verification covers Python, Go and Rust.
@@ -125,7 +152,7 @@ npm run verify:package
 
 The offline test runner uses a loopback-only Linux user/network namespace (`unshare` and `ip`) or the macOS sandbox. Package verification installs both an npm tarball and local Git HEAD into fresh consumer projects.
 
-The optional public-feed probe starts a keyless dry-run bridge on an ephemeral loopback port and runs all three native examples for each exchange. It needs public exchange access. Venue availability, instrument minimums and bridge risk caps can affect the result. The public-feed probe across all ten venues was not run for the fixture verification above.
+The optional public-feed probe starts a keyless dry-run bridge on an ephemeral loopback port and runs all three native examples for each exchange. It needs public exchange access. Venue availability, instrument minimums and bridge risk caps can affect the result. All ten venues were verified live keyless above across Python, Go, and Rust.
 
 ```sh
 npm run test:live
