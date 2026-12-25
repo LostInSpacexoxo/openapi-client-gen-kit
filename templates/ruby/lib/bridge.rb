@@ -5,6 +5,10 @@ require 'uri'
 module SieblyBridge
 __MODELS__
 
+  REQUEST_TYPES = {
+__REQUEST_TYPES__
+  }.freeze
+
   class BridgeError < StandardError
     attr_reader :status, :detail
     def initialize(status, detail)
@@ -19,24 +23,32 @@ __METHODS__
 
     private
 
-    def wire(value)
-      case value
-      when Data then value.to_h.compact.transform_values { |v| wire(v) }
-      when Array then value.map { |v| wire(v) }
-      when String, Integer, TrueClass, FalseClass, NilClass then value
-      else raise TypeError, 'Expected a bridge DTO or scalar'
+    def wire(type, value)
+      if type.is_a?(Array)
+        raise TypeError, 'Expected array' unless value.is_a?(Array)
+        return value.map { |item| wire(type.first, item) }
+      end
+      if type == :bool
+        raise TypeError, 'Expected boolean' unless [true, false].include?(value)
+        return value
+      end
+      raise TypeError, "Expected #{type}" unless value.instance_of?(type)
+      fields = REQUEST_TYPES[type]
+      return value unless fields
+      fields.each_with_object({}) do |(key, field_type), json|
+        item = value.public_send(key)
+        json[key] = wire(field_type, item) unless item.nil?
       end
     end
 
-    def request(method, path, params)
+    def request(method, path, data)
       base = ENV.fetch('SIEBLY_BRIDGE_URL', 'http://127.0.0.1:8765')
       uri = URI.join(base, path)
-      data = wire(params)
       uri.query = URI.encode_www_form(data) if block_given?
-      req = Net::HTTPGenericRequest.new(method, !params.nil? && !block_given?, true, uri.request_uri)
+      req = Net::HTTPGenericRequest.new(method, !data.nil? && !block_given?, true, uri.request_uri)
       req['Authorization'] = 'Bearer ' + ENV['SIEBLY_BRIDGE_TOKEN'] if ENV['SIEBLY_BRIDGE_TOKEN']
       req['Accept'] = block_given? ? 'text/event-stream' : 'application/json'
-      if params && !block_given?
+      if data && !block_given?
         req['Content-Type'] = 'application/json'
         req.body = JSON.generate(data)
       end

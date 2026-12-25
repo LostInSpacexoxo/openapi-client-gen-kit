@@ -42,11 +42,6 @@ final class Client {
         ]);
         if ($onBytes === null && $params !== null) {
             $data = json_encode($params, JSON_THROW_ON_ERROR);
-            $fields = json_decode($data, true, flags: JSON_THROW_ON_ERROR);
-            array_walk_recursive($fields, static function ($v, $k) {
-                if (preg_match('/api.?key|secret|passphrase|password|private.?key|token/i', (string)$k))
-                    throw new RuntimeException('Exchange credentials belong on the bridge');
-            });
             curl_setopt($curl, CURLOPT_POSTFIELDS, $data);
         }
         if (curl_exec($curl) === false) throw new RuntimeException('Bridge transport failed');
