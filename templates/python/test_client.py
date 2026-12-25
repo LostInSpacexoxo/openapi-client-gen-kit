@@ -1,7 +1,7 @@
 import os
 import unittest
 from unittest.mock import patch
-from bridge import Client, BridgeError, OrdersPreviewParams, _encode
+from bridge import Client, BridgeError, StreamMarketParams, OrdersPreviewParams, _encode
 from example import main
 
 
@@ -20,4 +20,7 @@ class ClientTest(unittest.TestCase):
             Client(url, token="").bridge_exchanges()
         self.assertEqual((error.exception.status, error.exception.detail.data.kind), (401, "unauthorized"))
         with patch.dict(os.environ, SIEBLY_BRIDGE_URL=url):
+            params = StreamMarketParams(exchange="binance", symbol="BTC/USDT", channels="bbo,trades")
+            with Client().stream_market(params) as events:
+                self.assertEqual(events.readline(), b"event: ready\n")
             main()

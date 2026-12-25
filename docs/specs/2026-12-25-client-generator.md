@@ -17,3 +17,7 @@ All targets regenerate identically and expose typed operations. Examples exercis
 ## Test plan
 
 Run typecheck, build and offline tests including Python, Go and Rust loopback integration with authentication, structured errors and dry-run orders. Check other templates with available tooling. Exercise package installs and run real bridge checks wherever the public feed and bridge are available. Record observed output and distinguish mock and real bridge verification.
+
+## Verification details
+
+The exported contract exposes open orders at `/v1/account/open-orders`. Generate JSON REST methods and a streaming SSE reader/callback. The bridge's alternate RPC and WebSocket transports stay outside the REST generator. Vendor locked Rust sources in a test-only archive for offline builds with an empty registry cache. Exercise the real bridge with its isolated public-data fixture during development; the opt-in live harness supports keyless public feeds.

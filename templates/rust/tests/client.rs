@@ -30,5 +30,16 @@ fn bridge_integration() {
         _ => panic!("expected structured authentication error"),
     }
     std::env::set_var("SIEBLY_BRIDGE_URL", url);
+    use std::io::BufRead;
+    let params = StreamMarketParams {
+        exchange: "binance".into(),
+        symbol: "BTC/USDT".into(),
+        channels: Some("bbo,trades".into()),
+        ..Default::default()
+    };
+    let stream = Client::default()
+        .stream_market(&params)
+        .expect("market stream");
+    assert_eq!(stream.lines().next().unwrap().unwrap(), "event: ready");
     example::exercise();
 }
